@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <rect width="280" height="280" fill="#F4F7F4"/>
+  <ellipse cx="140" cy="226" rx="84" ry="11" fill="#DCE5DE"/>
+  <!-- ORS Box -->
+  <rect x="58" y="72" width="112" height="140" rx="14" fill="#FFFFFF" stroke="#C8DDD0" stroke-width="2.5"/>
+  <rect x="58" y="72" width="112" height="36" rx="10" fill="#1B4332"/>
+  <text x="114" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">ORS WHO</text>
+  <text x="114" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#1B4332">Electrolyte</text>
+  <text x="114" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#5D6B63">Pack of 10 Sachets</text>
+  <!-- Foil Sachet -->
+  <rect x="144" y="114" width="84" height="98" rx="10" fill="#E3EDE6" stroke="#1B4332" stroke-width="2.5"/>
+  <rect x="156" y="138" width="60" height="44" rx="6" fill="#FFFFFF"/>
+  <path d="M186 148v24M174 160h24" stroke="#1B4332" stroke-width="4" stroke-linecap="round"/>
+</svg>

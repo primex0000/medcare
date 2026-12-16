@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background: linear-gradient(180deg, #CFE6D5 0%, #DCF0E1 50%, #E6F4E9 100%);
+    background-attachment: fixed;
+    color: #141A17;
+    min-height: 100vh;
+  }
+}
+
+@keyframes medcareFadeIn {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes medcareSlideUp {
+  from {
+    opacity: 0.9;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: medcareFadeIn 0.16s ease-out;
+}
+
+.animate-slide-up {
+  animation: medcareSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #141a17 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #gst-bill-printable,
+  #gst-bill-printable * {
+    visibility: visible;
+  }
+
+  #gst-bill-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 16px !important;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <rect width="280" height="280" fill="#F4F7F4"/>
+  <ellipse cx="140" cy="224" rx="92" ry="12" fill="#DCE5DE"/>
+  <!-- 3-Ply Surgical Mask -->
+  <path d="M74 102c-24 0-32 14-32 30s8 30 32 30" stroke="#8EB39E" stroke-width="4" fill="none"/>
+  <path d="M206 102c24 0 32 14 32 30s-8 30-32 30" stroke="#8EB39E" stroke-width="4" fill="none"/>
+  <rect x="70" y="92" width="140" height="88" rx="16" fill="#DCEFE8" stroke="#2A7B6F" stroke-width="2.5"/>
+  <path d="M84 118h112M84 136h112M84 154h112" stroke="#89BEB3" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- N95 Respirator Fold -->
+  <path d="M126 142l44-22 44 22-14 60c-18 10-42 10-60 0l-14-60Z" fill="#FFFFFF" stroke="#1B4332" stroke-width="2.5"/>
+  <path d="M170 120v88" stroke="#C8DDD0" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>

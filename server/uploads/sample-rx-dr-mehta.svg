@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="860" viewBox="0 0 680 860">
+  <rect width="680" height="860" fill="#FCFDFC"/>
+  <rect x="24" y="24" width="632" height="812" rx="16" fill="#FFFFFF" stroke="#D4E4D9" stroke-width="2"/>
+  <rect x="24" y="24" width="632" height="112" rx="16" fill="#1B4332"/>
+  <text x="52" y="72" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">Dr. R. Mehta Clinic</text>
+  <text x="52" y="100" font-family="Arial, sans-serif" font-size="14" fill="#D4E4D9">MBBS, MD (General Medicine) • Reg. No: KMC-48291</text>
+  <text x="515" y="76" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF">Indiranagar, BLR</text>
+  <text x="515" y="98" font-family="Arial, sans-serif" font-size="12" fill="#D4E4D9">Ph: +91-80-2520-4411</text>
+
+  <text x="52" y="176" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#141A17">Patient: Aarav Sharma (32 yrs / M)</text>
+  <text x="480" y="176" font-family="Arial, sans-serif" font-size="13" fill="#536159">Date: 10 Dec 2026</text>
+  <line x1="52" y1="196" x2="628" y2="196" stroke="#E4E9E5" stroke-width="1.5"/>
+
+  <text x="52" y="255" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#1B4332">Rx</text>
+
+  <rect x="52" y="285" width="576" height="94" rx="12" fill="#F7F8F5" stroke="#E1E7E2"/>
+  <text x="72" y="318" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#141A17">1. Tab. Augmentin 625 (Amoxycillin 500mg + Clavulanic Acid 125mg)</text>
+  <text x="72" y="346" font-family="Arial, sans-serif" font-size="14" fill="#37433D">Sig: 1 Tablet twice daily (BD) after food × 5 days (Total: 10 Tabs)</text>
+
+  <rect x="52" y="398" width="576" height="94" rx="12" fill="#F7F8F5" stroke="#E1E7E2"/>
+  <text x="72" y="431" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#141A17">2. Cap. Pan-D (Pantoprazole 40mg + Domperidone 30mg SR)</text>
+  <text x="72" y="459" font-family="Arial, sans-serif" font-size="14" fill="#37433D">Sig: 1 Capsule once daily (OD) before breakfast × 15 days</text>
+
+  <rect x="52" y="511" width="576" height="84" rx="12" fill="#F7F8F5" stroke="#E1E7E2"/>
+  <text x="72" y="544" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#141A17">3. Tab. Dolo 650 (Paracetamol 650mg)</text>
+  <text x="72" y="572" font-family="Arial, sans-serif" font-size="14" fill="#37433D">Sig: SOS for fever &gt; 100°F (max 3 tabs/day)</text>
+
+  <text x="52" y="655" font-family="Arial, sans-serif" font-size="13" fill="#536159">Advice: Stay hydrated, complete full antibiotic course.</text>
+
+  <line x1="430" y1="740" x2="620" y2="740" stroke="#141A17" stroke-width="1.5"/>
+  <text x="455" y="764" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#141A17">Dr. R. Mehta</text>
+  <text x="440" y="784" font-family="Arial, sans-serif" font-size="12" fill="#536159">Authorized Signature</text>
+</svg>

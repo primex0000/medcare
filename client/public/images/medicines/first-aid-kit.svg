@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <rect width="280" height="280" fill="#F4F7F4"/>
+  <ellipse cx="140" cy="226" rx="94" ry="12" fill="#DCE5DE"/>
+  <!-- Handle -->
+  <path d="M110 74v-10a8 8 0 0 1 8-8h44a8 8 0 0 1 8 8v10" stroke="#1B4332" stroke-width="8" stroke-linecap="round"/>
+  <!-- First Aid Box -->
+  <rect x="48" y="74" width="184" height="136" rx="22" fill="#FFFFFF" stroke="#C8DDD0" stroke-width="2.5"/>
+  <rect x="48" y="74" width="184" height="26" rx="12" fill="#E3EDE6"/>
+  <circle cx="140" cy="148" r="34" fill="#FDECEC" stroke="#F5C6C6" stroke-width="2"/>
+  <path d="M140 128v40M120 148h40" stroke="#9E2A2B" stroke-width="10" stroke-linecap="round"/>
+</svg>

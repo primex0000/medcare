@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <rect width="280" height="280" fill="#F4F7F4"/>
+  <ellipse cx="140" cy="226" rx="84" ry="12" fill="#DCE5DE"/>
+  <!-- Knee Cap Compression Sleeve -->
+  <path d="M72 72h72l-6 132H78L72 72Z" fill="#234E3A"/>
+  <rect x="72" y="72" width="72" height="18" rx="4" fill="#1B4332"/>
+  <rect x="78" y="186" width="60" height="18" rx="4" fill="#1B4332"/>
+  <circle cx="108" cy="138" r="18" fill="#E3EDE6" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- Wrist Brace -->
+  <rect x="156" y="108" width="62" height="96" rx="18" fill="#FFFFFF" stroke="#1B4332" stroke-width="2.5"/>
+  <rect x="156" y="142" width="62" height="22" fill="#1B4332"/>
+  <circle cx="187" cy="126" r="7" fill="#E3EDE6"/>
+</svg>

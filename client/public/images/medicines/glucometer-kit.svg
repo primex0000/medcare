@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <rect width="280" height="280" fill="#F4F7F4"/>
+  <ellipse cx="140" cy="228" rx="88" ry="12" fill="#DCE5DE"/>
+  <!-- Glucometer -->
+  <rect x="76" y="64" width="96" height="142" rx="24" fill="#1B4332"/>
+  <rect x="82" y="70" width="84" height="130" rx="20" fill="#FFFFFF"/>
+  <rect x="94" y="84" width="60" height="54" rx="10" fill="#E3EDE6" stroke="#B6CEBE" stroke-width="1.5"/>
+  <text x="124" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="#1B4332">104</text>
+  <text x="124" y="129" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#4B5B53">mg/dL</text>
+  <rect x="114" y="198" width="20" height="20" rx="4" fill="#D5E4DA" stroke="#1B4332" stroke-width="1.5"/>
+  <!-- Strip Vial + Lancet Pen -->
+  <rect x="184" y="102" width="38" height="96" rx="10" fill="#FFFFFF" stroke="#C8DDD0" stroke-width="2"/>
+  <rect x="182" y="94" width="42" height="16" rx="4" fill="#1B4332"/>
+  <rect x="190" y="124" width="26" height="44" rx="4" fill="#E3EDE6"/>
+  <rect x="48" y="96" width="16" height="106" rx="8" fill="#234E3A"/>
+  <rect x="52" y="82" width="8" height="18" rx="4" fill="#C8DDD0"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <rect width="280" height="280" fill="#F4F7F4"/>
+  <ellipse cx="140" cy="228" rx="66" ry="11" fill="#DCE5DE"/>
+  <!-- Infrared Gun -->
+  <path d="M84 86c0-14 10-24 24-24h76c10 0 18 8 18 18v26c0 10-8 18-18 18h-22l-16 88c-2 10-10 16-20 16h-14c-10 0-16-8-14-18l14-82H108c-14 0-24-10-24-24V86Z" fill="#FFFFFF" stroke="#C8DDD0" stroke-width="2.5"/>
+  <rect x="76" y="74" width="22" height="38" rx="8" fill="#1B4332"/>
+  <rect x="122" y="76" width="60" height="34" rx="8" fill="#E3EDE6" stroke="#B6CEBE" stroke-width="1.5"/>
+  <text x="152" y="99" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1B4332">36.7°C</text>
+  <rect x="116" y="142" width="16" height="28" rx="8" fill="#1B4332"/>
+</svg>

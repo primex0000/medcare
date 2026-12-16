@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="860" viewBox="0 0 680 860">
+  <rect width="680" height="860" fill="#FCFDFC"/>
+  <rect x="24" y="24" width="632" height="812" rx="16" fill="#FFFFFF" stroke="#D4E4D9" stroke-width="2"/>
+  <rect x="24" y="24" width="632" height="112" rx="16" fill="#234E3A"/>
+  <text x="52" y="72" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">HeartCare Cardiac Clinic</text>
+  <text x="52" y="100" font-family="Arial, sans-serif" font-size="14" fill="#D4E4D9">Dr. S. Kulkarni • DM (Cardiology) • Reg. No: KMC-55104</text>
+  <text x="515" y="76" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF">Bengaluru 560038</text>
+  <text x="515" y="98" font-family="Arial, sans-serif" font-size="12" fill="#D4E4D9">Valid for 30 days</text>
+
+  <text x="52" y="176" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#141A17">Patient: Aarav Sharma (32 yrs / M)</text>
+  <text x="476" y="176" font-family="Arial, sans-serif" font-size="13" fill="#536159">Date: 14 Dec 2026</text>
+  <line x1="52" y1="196" x2="628" y2="196" stroke="#E4E9E5" stroke-width="1.5"/>
+
+  <text x="52" y="255" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#1B4332">Rx</text>
+
+  <rect x="52" y="285" width="576" height="106" rx="12" fill="#F7F8F5" stroke="#E1E7E2"/>
+  <text x="72" y="320" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#141A17">1. Tab. Atorva 10 (Atorvastatin 10mg)</text>
+  <text x="72" y="348" font-family="Arial, sans-serif" font-size="14" fill="#37433D">Sig: 1 Tablet at bedtime (HS) daily × 15 days (1 Strip)</text>
+  <text x="72" y="372" font-family="Arial, sans-serif" font-size="12" fill="#1B4332">Note: Same-salt generic substitute permitted if out of stock</text>
+
+  <rect x="52" y="410" width="576" height="106" rx="12" fill="#F7F8F5" stroke="#E1E7E2"/>
+  <text x="72" y="445" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#141A17">2. Tab. Augmentin 625 (Amoxycillin 500mg + Clavulanate 125mg)</text>
+  <text x="72" y="473" font-family="Arial, sans-serif" font-size="14" fill="#37433D">Sig: 1 Tablet twice daily (BD) × 5 days (1 Strip)</text>
+  <text x="72" y="497" font-family="Arial, sans-serif" font-size="12" fill="#1B4332">Note: Complete prescribed course</text>
+
+  <text x="52" y="575" font-family="Arial, sans-serif" font-size="13" fill="#536159">Follow-up lipid profile review after 4 weeks.</text>
+
+  <line x1="420" y1="735" x2="620" y2="735" stroke="#141A17" stroke-width="1.5"/>
+  <text x="445" y="760" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#141A17">Dr. S. Kulkarni, DM</text>
+  <text x="440" y="780" font-family="Arial, sans-serif" font-size="12" fill="#536159">Consultant Cardiologist</text>
+</svg>
