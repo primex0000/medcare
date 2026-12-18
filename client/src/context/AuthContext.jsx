@@ -1,5 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { fetchCurrentUser, getStoredToken, setStoredToken } from '../services/api.js';
+import { onAuthStateChanged } from 'firebase/auth';
+import { firebaseAuth } from '../firebase/config.js';
+import { ensureUserProfileDoc } from '../services/firebaseDb.js';
+import {
+  fetchCurrentUser,
+  getStoredToken,
+  isFirebaseSession,
+  logoutSession,
+  setAuthMode,
+  setStoredToken,
+} from '../services/api.js';
 
 const AuthContext = createContext(null);
 
@@ -8,32 +18,76 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = getStoredToken();
-    if (!token) {
-      setLoading(false);
-      return;
-    }
+    let active = true;
 
-    fetchCurrentUser()
-      .then((data) => {
-        setUser(data.user);
-      })
-      .catch(() => {
-        setStoredToken(null);
+    const unsubscribe = onAuthStateChanged(firebaseAuth, async (fbUser) => {
+      if (!active) return;
+
+      if (fbUser) {
+        setAuthMode('firebase');
+        try {
+          const profileUser = await ensureUserProfileDoc(fbUser);
+          if (active) setUser(profileUser);
+        } catch {
+          if (active) {
+            setUser({
+              id: fbUser.uid,
+              uid: fbUser.uid,
+              name: fbUser.displayName || fbUser.email?.split('@')[0] || 'MedCare User',
+              email: fbUser.email || '',
+              phone: fbUser.phoneNumber || '',
+              role: 'patient',
+            });
+          }
+        } finally {
+          if (active) setLoading(false);
+        }
+        return;
+      }
+
+      if (isFirebaseSession()) {
+        setAuthMode(null);
+      }
+
+      const token = getStoredToken();
+      if (!token) {
         setUser(null);
-      })
-      .finally(() => {
         setLoading(false);
-      });
+        return;
+      }
+
+      fetchCurrentUser()
+        .then((data) => {
+          if (active) {
+            setAuthMode('express');
+            setUser(data.user);
+          }
+        })
+        .catch(() => {
+          if (active) {
+            setStoredToken(null);
+            setUser(null);
+          }
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
-  const loginSuccess = useCallback((token, userData) => {
+  const loginSuccess = useCallback((token, userData, mode = 'express') => {
     setStoredToken(token);
+    setAuthMode(mode);
     setUser(userData);
   }, []);
 
   const logout = useCallback(() => {
-    setStoredToken(null);
+    logoutSession();
     setUser(null);
   }, []);
 

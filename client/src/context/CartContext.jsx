@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useAuth } from './AuthContext.jsx';
 
 const CART_STORAGE_KEY = 'medcare_cart';
 const CART_RX_STORAGE_KEY = 'medcare_cart_rx';
@@ -25,10 +26,30 @@ function loadStoredRx() {
 }
 
 export function CartProvider({ children }) {
+  const { user, loading: authLoading } = useAuth();
+  const prevUserIdRef = useRef(undefined);
   const [items, setItems] = useState(loadStoredCart);
   const [attachedPrescription, setAttachedPrescription] = useState(loadStoredRx);
   const [pendingRxAction, setPendingRxAction] = useState(null);
   const [toast, setToast] = useState(null);
+
+  // Clear cart when user signs out or switches accounts so items never leak between accounts
+  useEffect(() => {
+    if (authLoading) return;
+    const currentId = user?.id || null;
+    if (currentId === null && prevUserIdRef.current !== undefined) {
+      setItems([]);
+      setAttachedPrescription(null);
+      localStorage.removeItem(CART_STORAGE_KEY);
+      localStorage.removeItem(CART_RX_STORAGE_KEY);
+    } else if (prevUserIdRef.current && currentId && prevUserIdRef.current !== currentId) {
+      setItems([]);
+      setAttachedPrescription(null);
+      localStorage.removeItem(CART_STORAGE_KEY);
+      localStorage.removeItem(CART_RX_STORAGE_KEY);
+    }
+    prevUserIdRef.current = currentId;
+  }, [user?.id, authLoading]);
 
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));

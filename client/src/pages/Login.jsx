@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { BrandLogo } from '../components/BrandLogo.jsx';
 import {
+  loginWithGoogle,
   loginWithPassword,
   registerPatient,
   requestOtp,
@@ -14,7 +15,7 @@ export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [mode, setMode] = useState('otp');
+  const [mode, setMode] = useState('password');
   const [showPassword, setShowPassword] = useState(false);
 
   const [phone, setPhone] = useState('+91-9876543210');
@@ -26,6 +27,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
 
   const [regName, setRegName] = useState('');
+  const [regUsername, setRegUsername] = useState('');
   const [regPhone, setRegPhone] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
@@ -113,7 +115,7 @@ export default function Login() {
       const loginType = mode === 'staff' ? 'staff' : 'patient';
       const data = await loginWithPassword({ email, password, loginType });
       redirectedRef.current = true;
-      loginSuccess(data.token, data.user);
+      loginSuccess(data.token, data.user, data.authMode || 'express');
       const from = location.state?.from;
       navigate(
         data.user.role === 'patient'
@@ -130,6 +132,24 @@ export default function Login() {
     }
   }
 
+  async function handleGoogleLogin() {
+    setError('');
+    setInfoMessage('');
+    setSubmitting(true);
+
+    try {
+      const data = await loginWithGoogle();
+      redirectedRef.current = true;
+      loginSuccess(data.token, data.user, 'firebase');
+      const from = location.state?.from;
+      navigate(from && from !== '/login' ? from : '/', { replace: true });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   async function handleRegister(e) {
     e.preventDefault();
     setError('');
@@ -138,12 +158,13 @@ export default function Login() {
     try {
       const data = await registerPatient({
         name: regName,
+        username: regUsername,
         phone: regPhone,
         email,
         password,
       });
       redirectedRef.current = true;
-      loginSuccess(data.token, data.user);
+      loginSuccess(data.token, data.user, 'firebase');
       navigate('/', { replace: true });
     } catch (err) {
       setError(err.message);
@@ -228,7 +249,18 @@ export default function Login() {
             </p>
           </div>
 
-          <div className="mt-5 grid grid-cols-3 gap-1 rounded-full bg-[#F2F5F2] p-1 text-xs font-semibold">
+          <div className="mt-5 grid grid-cols-3 gap-1 rounded-full bg-[#F2F5F2] p-1 text-[11px] font-semibold sm:text-xs">
+            <button
+              type="button"
+              onClick={() => switchMode('password')}
+              className={`rounded-full py-2 transition-all ${
+                mode === 'password'
+                  ? 'bg-white text-[#1B4332] shadow-xs'
+                  : 'text-[#536159] hover:text-[#141A17]'
+              }`}
+            >
+              User / Email
+            </button>
             <button
               type="button"
               onClick={() => switchMode('otp')}
@@ -239,17 +271,6 @@ export default function Login() {
               }`}
             >
               Mobile OTP
-            </button>
-            <button
-              type="button"
-              onClick={() => switchMode('password')}
-              className={`rounded-full py-2 transition-all ${
-                mode === 'password'
-                  ? 'bg-white text-[#1B4332] shadow-xs'
-                  : 'text-[#536159] hover:text-[#141A17]'
-              }`}
-            >
-              Email &amp; Pass
             </button>
             <button
               type="button"
@@ -376,7 +397,7 @@ export default function Login() {
             <form onSubmit={handlePasswordLogin} className="mt-5 space-y-4">
               <div>
                 <label htmlFor="login-email" className="block text-xs font-bold text-[#141A17]">
-                  {mode === 'staff' ? 'Pharmacist Email' : 'Email Address'}
+                  {mode === 'staff' ? 'Pharmacist Email or Username' : 'Username or Email Address'}
                 </label>
                 <div className="relative mt-1.5">
                   <svg
@@ -391,12 +412,14 @@ export default function Login() {
                   </svg>
                   <input
                     id="login-email"
-                    type="email"
+                    type="text"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={
-                      mode === 'staff' ? 'pharmacist@medcare.demo' : 'patient@medcare.demo'
+                      mode === 'staff'
+                        ? 'pharmacist@medcare.demo'
+                        : 'username or patient@medcare.demo'
                     }
                     className="w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] py-2.5 pl-10 pr-3 text-sm text-[#141A17] focus:border-[#1B4332] focus:bg-white focus:outline-none"
                   />
@@ -483,19 +506,35 @@ export default function Login() {
 
           {mode === 'register' && (
             <form onSubmit={handleRegister} className="mt-5 space-y-3">
-              <div>
-                <label htmlFor="reg-name" className="block text-xs font-bold text-[#141A17]">
-                  Full Name
-                </label>
-                <input
-                  id="reg-name"
-                  type="text"
-                  required
-                  value={regName}
-                  onChange={(e) => setRegName(e.target.value)}
-                  placeholder="Ananya Verma"
-                  className="mt-1 w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] px-3.5 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none"
-                />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="reg-name" className="block text-xs font-bold text-[#141A17]">
+                    Full Name
+                  </label>
+                  <input
+                    id="reg-name"
+                    type="text"
+                    required
+                    value={regName}
+                    onChange={(e) => setRegName(e.target.value)}
+                    placeholder="Ananya Verma"
+                    className="mt-1 w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] px-3.5 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="reg-username" className="block text-xs font-bold text-[#141A17]">
+                    Username
+                  </label>
+                  <input
+                    id="reg-username"
+                    type="text"
+                    required
+                    value={regUsername}
+                    onChange={(e) => setRegUsername(e.target.value)}
+                    placeholder="ananya.v"
+                    className="mt-1 w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] px-3.5 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none"
+                  />
+                </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
@@ -549,6 +588,45 @@ export default function Login() {
                 {submitting ? 'Creating Account...' : 'Create Account'}
               </button>
             </form>
+          )}
+
+          {mode !== 'staff' && (
+            <div className="mt-5">
+              <div className="relative flex items-center justify-center">
+                <div className="w-full border-t border-[#EAEFEA]" />
+                <span className="shrink-0 whitespace-nowrap bg-white px-3 text-[11px] font-medium text-[#6B7A72]">
+                  or continue with
+                </span>
+                <div className="w-full border-t border-[#EAEFEA]" />
+              </div>
+
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleGoogleLogin}
+                className="mt-3.5 flex w-full items-center justify-center gap-2.5 rounded-full border border-[#DDE4DF] bg-white py-2.5 text-xs font-bold text-[#141A17] shadow-2xs transition-colors hover:bg-[#F7F8F5] disabled:opacity-60 sm:text-sm"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.03 21.15 7.21 24 12 24Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.03 14.02A7.18 7.18 0 0 1 4.65 12c0-.7.13-1.38.38-2.02V6.84H1.02A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.02 5.16l4.01-3.14Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.85c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.29 0 12 0 7.21 0 3.03 2.85 1.02 6.84l4.01 3.14C6.01 7.04 8.76 4.85 12 4.85Z"
+                  />
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+            </div>
           )}
 
           <p className="mt-6 text-center text-xs text-[#5D6B63]">

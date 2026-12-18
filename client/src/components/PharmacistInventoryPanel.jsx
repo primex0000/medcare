@@ -312,7 +312,68 @@ export default function PharmacistInventoryPanel({
             No batches match the selected filter.
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            {/* Mobile / Narrow Tablet Card List */}
+            <div className="divide-y divide-[#EAEFEA] sm:hidden">
+              {filteredRows.map((row) => {
+                const expiring = isExpiringSoon(row.expiry_date);
+                return (
+                  <div key={`mob-${row.batch_id}`} className="space-y-2.5 p-4 text-xs">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <MedicineImage
+                          src={row.image_url}
+                          name={row.medicine_name}
+                          category={row.category}
+                          dosageTag={row.dosage_tag}
+                          className="h-10 w-10 shrink-0 rounded-xl border border-[#E4E9E5]"
+                          imgClassName="h-full w-full object-contain p-0.5"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate font-bold text-[#141A17]">{row.medicine_name}</p>
+                          <p className="truncate text-[11px] text-[#5D6B63]">{row.generic_salt}</p>
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 font-bold ${getStockBadgeClass(
+                          row.stock_qty
+                        )}`}
+                      >
+                        {row.stock_qty} units
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <span className="font-mono text-[11px] text-[#5D6B63]">
+                        {row.batch_number} •{' '}
+                        <span className={expiring ? 'font-bold text-[#9A5B13]' : ''}>
+                          Exp {row.expiry_date}
+                        </span>
+                      </span>
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-extrabold text-[#141A17]">
+                          ₹{Number(row.selling_price).toFixed(2)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setError('');
+                            setRestockTarget(row);
+                            setRestockQty('50');
+                          }}
+                          className="rounded-full border border-[#C8DDD0] bg-[#E3EDE6] px-3 py-1 text-[11px] font-bold text-[#1B4332]"
+                        >
+                          + Restock
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Tablet & Windows Desktop Table */}
+            <div className="hidden overflow-x-auto sm:block">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[#EAEFEA] bg-[#F7F8F5] text-[#5D6B63]">
@@ -383,7 +444,8 @@ export default function PharmacistInventoryPanel({
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 
