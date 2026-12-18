@@ -11,6 +11,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { firestoreDb } from '../firebase/config.js';
+import { uploadToCloudinary } from './cloudinary.js';
 
 const STORE_PICKUP_ADDRESS =
   'MedCare Pharmacy Store — 100 Feet Road, Indiranagar, Bengaluru 560038';
@@ -347,10 +348,7 @@ export async function fsFetchPrescriptions(user) {
 }
 
 export async function fsUploadPrescription(user, file, notes = '') {
-  const dataUrl = await readFileAsDataUrl(file);
-  if (dataUrl.length > 950000) {
-    throw new Error('For Firebase storage, please upload an image or PDF smaller than 700 KB.');
-  }
+  const uploaded = await uploadToCloudinary(file, 'medcare/prescriptions');
 
   const rxId = String(Date.now());
   const rxDoc = {
@@ -359,7 +357,7 @@ export async function fsUploadPrescription(user, file, notes = '') {
     patient_name: user.name || 'Patient',
     patient_phone: user.phone || '',
     patient_email: user.email || '',
-    file_url: dataUrl,
+    file_url: uploaded.url,
     file_name: file.name,
     notes: String(notes || '').trim(),
     status: 'pending',
@@ -744,7 +742,7 @@ export async function fsAddInventoryStock(payload) {
       storage_tag: 'Cool & dry place',
       mrp: Number(payload.mrp),
       selling_price: Number(payload.selling_price),
-      image_url: null,
+      image_url: payload.image_url ? String(payload.image_url).trim() : null,
       created_at: nowIso(),
     });
   }

@@ -5,6 +5,7 @@ import {
   importInventoryCsv,
   restockInventoryBatch,
 } from '../services/api.js';
+import { uploadToCloudinary } from '../services/cloudinary.js';
 import MedicineImage from './MedicineImage.jsx';
 
 const SAMPLE_CSV = `name,generic_salt,manufacturer,pack_size,category,rx_required,dosage_tag,storage_tag,mrp,selling_price,batch_number,expiry_date,stock_qty
@@ -44,6 +45,7 @@ export default function PharmacistInventoryPanel({
   const [showAddModal, setShowAddModal] = useState(false);
   const [addMode, setAddMode] = useState('existing'); // existing | new
   const [addBusy, setAddBusy] = useState(false);
+  const [imageUploading, setImageUploading] = useState(false);
   const [addForm, setAddForm] = useState({
     medicine_id: '',
     name: '',
@@ -55,6 +57,7 @@ export default function PharmacistInventoryPanel({
     dosage_tag: 'Medical Device',
     mrp: '',
     selling_price: '',
+    image_url: '',
     batch_number: '',
     expiry_date: '2028-12-31',
     stock_qty: '50',
@@ -670,6 +673,50 @@ export default function PharmacistInventoryPanel({
                           className="mt-1 w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] px-3 py-2 text-xs focus:border-[#1B4332] focus:bg-white focus:outline-none"
                         />
                       </label>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <span className="block text-xs font-bold text-[#141A17]">
+                        Product Image (Cloudinary)
+                      </span>
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                        <label className="cursor-pointer rounded-full border border-[#DDE4DF] bg-[#F7F8F5] px-3.5 py-1.5 text-xs font-semibold text-[#1B4332] hover:bg-[#E3EDE6]">
+                          {imageUploading ? 'Uploading...' : 'Upload Image'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={imageUploading}
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              setError('');
+                              setImageUploading(true);
+                              try {
+                                const res = await uploadToCloudinary(file, 'medcare/products');
+                                setAddForm((prev) => ({ ...prev, image_url: res.url }));
+                              } catch (err) {
+                                setError(err.message);
+                              } finally {
+                                setImageUploading(false);
+                              }
+                            }}
+                          />
+                        </label>
+                        <input
+                          type="url"
+                          value={addForm.image_url}
+                          onChange={(e) => setAddForm({ ...addForm, image_url: e.target.value })}
+                          placeholder="or paste Cloudinary / image URL"
+                          className="min-w-0 flex-1 rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] px-3 py-1.5 text-xs focus:border-[#1B4332] focus:bg-white focus:outline-none"
+                        />
+                        {addForm.image_url && (
+                          <img
+                            src={addForm.image_url}
+                            alt="Preview"
+                            className="h-9 w-9 rounded-lg border border-[#DDE4DF] object-contain p-0.5"
+                          />
+                        )}
+                      </div>
                     </div>
                     <div className="sm:col-span-2">
                       <label className="flex items-center gap-2 text-xs font-semibold text-[#141A17]">
