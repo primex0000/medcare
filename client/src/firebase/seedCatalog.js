@@ -11,7 +11,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 25°C',
     mrp: 201.7,
     selling_price: 178.0,
-    image_url: '/images/medicines/augmentin-625.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611985/medcare/products/jv3zi7dvbfspofr3elry.jpg',
     batches: [
       { batch_number: 'AUG-2604A', expiry_date: '2027-09-30', stock_qty: 40 },
       { batch_number: 'AUG-2609B', expiry_date: '2028-03-31', stock_qty: 65 },
@@ -29,7 +29,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 25°C',
     mrp: 185.0,
     selling_price: 148.0,
-    image_url: '/images/medicines/moxikind-cv-625.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611986/medcare/products/pbrskaqdgpjo3kxzfeuu.jpg',
     batches: [
       { batch_number: 'MOX-2611A', expiry_date: '2027-11-30', stock_qty: 85 },
       { batch_number: 'MOX-2701B', expiry_date: '2028-05-31', stock_qty: 50 },
@@ -47,7 +47,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Cool & dry place',
     mrp: 131.9,
     selling_price: 112.0,
-    image_url: '/images/medicines/azithral-500.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611986/medcare/products/ibj6wtz0brkfwusqpnbn.jpg',
     batches: [{ batch_number: 'AZI-2607A', expiry_date: '2027-12-31', stock_qty: 70 }],
   },
   {
@@ -62,7 +62,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Room temperature',
     mrp: 33.6,
     selling_price: 29.0,
-    image_url: '/images/medicines/dolo-650.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611987/medcare/products/lmzcfqko9re0ht5buapu.jpg',
     batches: [
       { batch_number: 'DOL-2605A', expiry_date: '2028-01-31', stock_qty: 180 },
       { batch_number: 'DOL-2610B', expiry_date: '2028-07-31', stock_qty: 220 },
@@ -80,7 +80,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Room temperature',
     mrp: 34.5,
     selling_price: 31.0,
-    image_url: '/images/medicines/crocin-650-advance.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611988/medcare/products/kzxwvfyedcka3jmph0bu.jpg',
     batches: [{ batch_number: 'CRO-2608A', expiry_date: '2028-04-30', stock_qty: 140 }],
   },
   {
@@ -95,7 +95,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Room temperature',
     mrp: 48.2,
     selling_price: 42.0,
-    image_url: '/images/medicines/combiflam.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611989/medcare/products/kltqvb89c92d07vgp0te.jpg',
     batches: [{ batch_number: 'CMB-2606A', expiry_date: '2027-10-31', stock_qty: 95 }],
   },
   {
@@ -110,7 +110,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 25°C',
     mrp: 210.0,
     selling_price: 179.0,
-    image_url: '/images/medicines/pan-d.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611990/medcare/products/zyttjvfy3fw3ytv4qd6h.jpg',
     batches: [
       { batch_number: 'PND-2603A', expiry_date: '2027-08-31', stock_qty: 60 },
       { batch_number: 'PND-2612B', expiry_date: '2028-06-30', stock_qty: 90 },
@@ -128,7 +128,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 25°C',
     mrp: 198.0,
     selling_price: 165.0,
-    image_url: '/images/medicines/pantocid-d-sr.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611990/medcare/products/tbuybgcf0ahqlthjpu6x.jpg',
     batches: [{ batch_number: 'PTD-2609A', expiry_date: '2028-02-29', stock_qty: 110 }],
   },
   {
@@ -143,7 +143,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Do not freeze',
     mrp: 168.0,
     selling_price: 149.0,
-    image_url: '/images/medicines/digene-gel-mint.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611991/medcare/products/huzj6gwuvulsrbhozi5e.jpg',
     batches: [{ batch_number: 'DIG-2607A', expiry_date: '2027-11-30', stock_qty: 55 }],
   },
   {
@@ -158,7 +158,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 25°C',
     mrp: 98.0,
     selling_price: 82.0,
-    image_url: '/images/medicines/atorva-10.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611992/medcare/products/okfhj1ekgfnjtokwucys.jpg',
     batches: [{ batch_number: 'ATO-2608A', expiry_date: '2028-03-31', stock_qty: 130 }],
   },
   {
@@ -173,7 +173,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 25°C',
     mrp: 114.0,
     selling_price: 96.0,
-    image_url: '/images/medicines/storvas-10.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611993/medcare/products/hbmfmu0vgjdg6zktg3fr.jpg',
     batches: [{ batch_number: 'STV-2610A', expiry_date: '2028-05-31', stock_qty: 80 }],
   },
   {
@@ -188,7 +188,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Cool & dry place',
     mrp: 146.0,
     selling_price: 124.0,
-    image_url: '/images/medicines/glycomet-gp-1.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611994/medcare/products/x7xmqvyijoltilcnzhbo.jpg',
     batches: [
       { batch_number: 'GLY-2606A', expiry_date: '2027-12-31', stock_qty: 75 },
       { batch_number: 'GLY-2701B', expiry_date: '2028-08-31', stock_qty: 100 },
@@ -206,7 +206,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 30°C',
     mrp: 245.0,
     selling_price: 208.0,
-    image_url: '/images/medicines/montair-lc.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611994/medcare/products/bn38756k0hhcrsdyqh8i.jpg',
     batches: [{ batch_number: 'MNT-2609A', expiry_date: '2028-01-31', stock_qty: 90 }],
   },
   {
@@ -221,7 +221,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Room temperature',
     mrp: 218.0,
     selling_price: 189.0,
-    image_url: '/images/medicines/allegra-120.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611995/medcare/products/rtenb8pmo2gubeld4hbk.jpg',
     batches: [{ batch_number: 'ALG-2611A', expiry_date: '2028-04-30', stock_qty: 65 }],
   },
   {
@@ -236,7 +236,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Cool & dry place',
     mrp: 144.0,
     selling_price: 122.0,
-    image_url: '/images/medicines/shelcal-500.jpg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611996/medcare/products/bekg5ozi5gbjbupurea3.jpg',
     batches: [{ batch_number: 'SHL-2610A', expiry_date: '2028-06-30', stock_qty: 150 }],
   },
   {
@@ -251,7 +251,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store in dry case',
     mrp: 2990.0,
     selling_price: 2499.0,
-    image_url: '/images/medicines/omron-bp-monitor.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611997/medcare/products/rbm7k15efjjn98fgrxrg.svg',
     batches: [{ batch_number: 'OMR-2608A', expiry_date: '2030-12-31', stock_qty: 28 }],
   },
   {
@@ -266,7 +266,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Keep away from moisture',
     mrp: 1750.0,
     selling_price: 1299.0,
-    image_url: '/images/medicines/pulse-oximeter.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797611999/medcare/products/v5pdiyig2vulyycqeufg.svg',
     batches: [{ batch_number: 'DRT-2609A', expiry_date: '2030-06-30', stock_qty: 42 }],
   },
   {
@@ -281,7 +281,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store at room temperature',
     mrp: 1599.0,
     selling_price: 1249.0,
-    image_url: '/images/medicines/glucometer-kit.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612001/medcare/products/jzwvageplkkblcnqvnvz.svg',
     batches: [{ batch_number: 'ACC-2607A', expiry_date: '2028-09-30', stock_qty: 35 }],
   },
   {
@@ -296,7 +296,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Close vial cap tightly',
     mrp: 1075.0,
     selling_price: 920.0,
-    image_url: '/images/medicines/glucose-test-strips.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612003/medcare/products/ngwqnsigwrpsipty554h.svg',
     batches: [{ batch_number: 'ACS-2610A', expiry_date: '2028-04-30', stock_qty: 75 }],
   },
   {
@@ -311,7 +311,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store in clean dry box',
     mrp: 2450.0,
     selling_price: 1949.0,
-    image_url: '/images/medicines/nebulizer-machine.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612005/medcare/products/ola7t8vabyec9xqodmg1.svg',
     batches: [{ batch_number: 'NEB-2606A', expiry_date: '2030-12-31', stock_qty: 22 }],
   },
   {
@@ -326,7 +326,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Protect lens from dust',
     mrp: 1650.0,
     selling_price: 1199.0,
-    image_url: '/images/medicines/infrared-thermometer.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612007/medcare/products/evcn50763cb4kwe49rbp.svg',
     batches: [{ batch_number: 'BPL-2611A', expiry_date: '2030-03-31', stock_qty: 30 }],
   },
   {
@@ -341,7 +341,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Sanitize tip after use',
     mrp: 299.0,
     selling_price: 235.0,
-    image_url: '/images/medicines/clinical-thermometer.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612009/medcare/products/fwhia4rel4nweemeii1z.svg',
     batches: [{ batch_number: 'MOR-2609A', expiry_date: '2029-12-31', stock_qty: 95 }],
   },
   {
@@ -356,7 +356,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store flat in dry place',
     mrp: 1190.0,
     selling_price: 945.0,
-    image_url: '/images/medicines/heating-gel-pad.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612010/medcare/products/uoecqwd5wanjodop1wbh.svg',
     batches: [{ batch_number: 'FLM-2608A', expiry_date: '2029-08-31', stock_qty: 38 }],
   },
   {
@@ -371,7 +371,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Cool & dry place',
     mrp: 699.0,
     selling_price: 549.0,
-    image_url: '/images/medicines/first-aid-kit.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612012/medcare/products/zz5jcyfpvliqvoho2uxl.svg',
     batches: [{ batch_number: 'FAK-2607A', expiry_date: '2028-11-30', stock_qty: 52 }],
   },
   {
@@ -386,7 +386,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Keep sealed & dry',
     mrp: 240.0,
     selling_price: 195.0,
-    image_url: '/images/medicines/cotton-crepe-bandage.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612014/medcare/products/zwzifnnzxnqzarnccws3.svg',
     batches: [{ batch_number: 'SUR-2609A', expiry_date: '2029-05-31', stock_qty: 88 }],
   },
   {
@@ -401,7 +401,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Room temperature',
     mrp: 165.0,
     selling_price: 138.0,
-    image_url: '/images/medicines/waterproof-bandages.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612016/medcare/products/bxdxebmsupzuq6xj78wl.svg',
     batches: [{ batch_number: 'BND-2610A', expiry_date: '2029-01-31', stock_qty: 120 }],
   },
   {
@@ -416,7 +416,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store in clean pouch',
     mrp: 450.0,
     selling_price: 349.0,
-    image_url: '/images/medicines/surgical-n95-masks.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612018/medcare/products/kavnvc4b85zmtixn1uoh.svg',
     batches: [{ batch_number: 'MSK-2611A', expiry_date: '2029-07-31', stock_qty: 140 }],
   },
   {
@@ -431,7 +431,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Store below 25°C',
     mrp: 142.0,
     selling_price: 124.0,
-    image_url: '/images/medicines/povidone-iodine-100ml.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612020/medcare/products/hv43bnclinmk3o2h49vm.svg',
     batches: [{ batch_number: 'PVI-2608A', expiry_date: '2028-06-30', stock_qty: 90 }],
   },
   {
@@ -446,7 +446,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Cool & dry place',
     mrp: 220.0,
     selling_price: 185.0,
-    image_url: '/images/medicines/ors-hydration-pack.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612022/medcare/products/vvulvqfhvmkxvqhxxrhf.svg',
     batches: [{ batch_number: 'ORS-2610A', expiry_date: '2028-08-31', stock_qty: 160 }],
   },
   {
@@ -461,7 +461,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Hand wash & air dry',
     mrp: 680.0,
     selling_price: 560.0,
-    image_url: '/images/medicines/ortho-knee-wrist-brace.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612024/medcare/products/a2odkriapquavhdypnzx.svg',
     batches: [{ batch_number: 'TYN-2607A', expiry_date: '2030-12-31', stock_qty: 46 }],
   },
   {
@@ -476,7 +476,7 @@ export const INITIAL_MEDICINES = [
     storage_tag: 'Sterilize tip before use',
     mrp: 525.0,
     selling_price: 429.0,
-    image_url: '/images/medicines/baby-care-kit.svg',
+    image_url: 'https://res.cloudinary.com/icqu6muk/image/upload/v1797612026/medcare/products/t9z1fvued0z3wach3fa1.svg',
     batches: [{ batch_number: 'BBY-2609A', expiry_date: '2029-10-31', stock_qty: 44 }],
   },
 ];
