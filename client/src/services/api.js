@@ -270,11 +270,13 @@ export function verifyOtp(phone, otp) {
 
 export async function loginWithPassword({ email, password, loginType = 'patient' }) {
   const cleanIdentifier = String(email || '').trim();
+  const targetRole = loginType === 'staff' ? 'pharmacist' : 'patient';
+  sessionStorage.setItem('medcare_pending_role', targetRole);
   const resolvedEmail = await resolveEmailForUsername(cleanIdentifier);
   const cred = await signInWithEmailAndPassword(firebaseAuth, resolvedEmail, password);
   setAuthMode('firebase');
   const profileUser = await ensureUserProfileDoc(cred.user, {
-    role: loginType === 'staff' ? 'pharmacist' : 'patient',
+    role: targetRole,
   });
   const token = await cred.user.getIdToken();
   return { token, user: profileUser, authMode: 'firebase' };

@@ -25,8 +25,12 @@ export function AuthProvider({ children }) {
 
       if (fbUser) {
         setAuthMode('firebase');
+        const pendingRole = sessionStorage.getItem('medcare_pending_role') || undefined;
         try {
-          const profileUser = await ensureUserProfileDoc(fbUser);
+          const profileUser = await ensureUserProfileDoc(
+            fbUser,
+            pendingRole ? { role: pendingRole } : {}
+          );
           if (active) setUser(profileUser);
         } catch {
           if (active) {
@@ -36,10 +40,11 @@ export function AuthProvider({ children }) {
               name: fbUser.displayName || fbUser.email?.split('@')[0] || 'MedCare User',
               email: fbUser.email || '',
               phone: fbUser.phoneNumber || '',
-              role: 'patient',
+              role: pendingRole || 'patient',
             });
           }
         } finally {
+          sessionStorage.removeItem('medcare_pending_role');
           if (active) setLoading(false);
         }
         return;

@@ -49,6 +49,11 @@ export async function ensureUserProfileDoc(firebaseUser, extra = {}) {
 
   if (existing.exists()) {
     const data = existing.data();
+    let resolvedRole = data.role || 'patient';
+    if (extra.role === 'pharmacist' && resolvedRole !== 'pharmacist' && resolvedRole !== 'admin') {
+      resolvedRole = 'pharmacist';
+      await updateDoc(userRef, { role: 'pharmacist' });
+    }
     return {
       id: firebaseUser.uid,
       uid: firebaseUser.uid,
@@ -56,7 +61,7 @@ export async function ensureUserProfileDoc(firebaseUser, extra = {}) {
       username: data.username || '',
       email: data.email || firebaseUser.email || '',
       phone: data.phone || firebaseUser.phoneNumber || '',
-      role: data.role || 'patient',
+      role: resolvedRole,
       profile: data.profile || {
         full_name: data.name || firebaseUser.displayName || 'MedCare User',
         age: null,
