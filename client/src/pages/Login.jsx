@@ -18,7 +18,7 @@ export default function Login() {
   const [mode, setMode] = useState('password');
   const [showPassword, setShowPassword] = useState(false);
 
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState('+91-9876543210');
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState('');
   const [devOtp, setDevOtp] = useState('');
@@ -54,7 +54,13 @@ export default function Login() {
     setMode(nextMode);
     setError('');
     setInfoMessage('');
-    if (nextMode === 'staff' || nextMode === 'password' || nextMode === 'register') {
+    if (nextMode === 'staff') {
+      setEmail('pharmacist@medcare.demo');
+      setPassword('');
+    } else if (nextMode === 'password') {
+      setEmail('patient@medcare.demo');
+      setPassword('');
+    } else if (nextMode === 'register') {
       setEmail('');
       setPassword('');
     }
@@ -318,7 +324,7 @@ export default function Login() {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="Enter mobile number"
+                        placeholder="+91-9876543210"
                         className="w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] py-2.5 pl-10 pr-3 text-sm text-[#141A17] focus:border-[#1B4332] focus:bg-white focus:outline-none"
                       />
                     </div>
@@ -330,6 +336,9 @@ export default function Login() {
                       {otpSent ? 'Resend' : 'Send OTP'}
                     </button>
                   </div>
+                  <p className="mt-1.5 text-[11px] text-[#66756C]">
+                    Demo patient phone: <code className="font-semibold">+91-9876543210</code>
+                  </p>
                 </div>
               </form>
 
@@ -409,8 +418,8 @@ export default function Login() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={
                       mode === 'staff'
-                        ? 'Enter staff email or username'
-                        : 'Enter username or email'
+                        ? 'pharmacist@medcare.demo'
+                        : 'username or patient@medcare.demo'
                     }
                     className="w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] py-2.5 pl-10 pr-3 text-sm text-[#141A17] focus:border-[#1B4332] focus:bg-white focus:outline-none"
                   />
@@ -450,6 +459,35 @@ export default function Login() {
                     {showPassword ? 'Hide' : 'Show'}
                   </button>
                 </div>
+              </div>
+
+              <div className="flex items-center justify-between rounded-xl bg-[#F7F8F5] px-3.5 py-2 text-[11px] text-[#536159]">
+                <span>
+                  {mode === 'staff' ? (
+                    <>
+                      Demo: <code>pharmacist@medcare.demo</code> / <code>Pharmacist@123</code>
+                    </>
+                  ) : (
+                    <>
+                      Demo: <code>patient@medcare.demo</code> / <code>Patient@123</code>
+                    </>
+                  )}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (mode === 'staff') {
+                      setEmail('pharmacist@medcare.demo');
+                      setPassword('Pharmacist@123');
+                    } else {
+                      setEmail('patient@medcare.demo');
+                      setPassword('Patient@123');
+                    }
+                  }}
+                  className="font-bold text-[#1B4332] hover:underline"
+                >
+                  Use Demo
+                </button>
               </div>
 
               <button
@@ -542,6 +580,35 @@ export default function Login() {
                   className="mt-1 w-full rounded-xl border border-[#DDE4DF] bg-[#F7F8F5] px-3.5 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none"
                 />
               </div>
+              <div className="flex items-center justify-between rounded-xl bg-[#F7F8F5] px-3.5 py-2 text-[11px] text-[#536159]">
+                <span>
+                  {mode === 'staff' ? (
+                    <>
+                      Demo: <code>pharmacist@medcare.demo</code> / <code>Pharmacist@123</code>
+                    </>
+                  ) : (
+                    <>
+                      Demo: <code>patient@medcare.demo</code> / <code>Patient@123</code>
+                    </>
+                  )}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (mode === 'staff') {
+                      setEmail('pharmacist@medcare.demo');
+                      setPassword('Pharmacist@123');
+                    } else {
+                      setEmail('patient@medcare.demo');
+                      setPassword('Patient@123');
+                    }
+                  }}
+                  className="font-bold text-[#1B4332] hover:underline"
+                >
+                  Use Demo
+                </button>
+              </div>
+
               <button
                 type="submit"
                 disabled={submitting}

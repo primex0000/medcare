@@ -9,12 +9,16 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import { firestoreDb } from '../firebase/config.js';
 import { uploadToCloudinary } from './cloudinary.js';
+import { INITIAL_MEDICINES } from '../firebase/seedCatalog.js';
 
 const STORE_PICKUP_ADDRESS =
   'MedCare Pharmacy Store — 100 Feet Road, Indiranagar, Bengaluru 560038';
+
+let seedPromise = null;
 
 function nowIso() {
   return new Date().toISOString();
@@ -37,10 +41,41 @@ function readFileAsDataUrl(file) {
 }
 
 /**
- * Firestore catalog is managed by pharmacy staff (no dummy auto-seeding).
+ * Seed initial 31 medicines & 36 batches into Firestore if empty.
  */
 export async function ensureFirestoreSeeded() {
-  return undefined;
+  if (seedPromise) return seedPromise;
+  seedPromise = (async () => {
+    try {
+      const medsSnap = await getDocs(collection(firestoreDb, 'medicines'));
+      if (!medsSnap.empty) return;
+
+      const batch = writeBatch(firestoreDb);
+      for (const item of INITIAL_MEDICINES) {
+        const medRef = doc(firestoreDb, 'medicines', String(item.id));
+        const { batches, ...medFields } = item;
+        batch.set(medRef, { ...medFields, created_at: nowIso() });
+
+        for (const b of batches) {
+          const batchId = `${item.id}_${b.batch_number}`;
+          batch.set(doc(firestoreDb, 'batches', batchId), {
+            id: batchId,
+            medicine_id: item.id,
+            batch_number: b.batch_number,
+            expiry_date: b.expiry_date,
+            stock_qty: Number(b.stock_qty),
+            created_at: nowIso(),
+          });
+        }
+      }
+      await batch.commit();
+    } catch {
+      // Allow graceful fallback if Firestore rules block initial unauthenticated write
+    } finally {
+      seedPromise = null;
+    }
+  })();
+  return seedPromise;
 }
 
 export async function ensureUserProfileDoc(firebaseUser, extra = {}) {
@@ -119,12 +154,17 @@ export async function resolveEmailForUsername(usernameOrEmail) {
 }
 
 export async function fsFetchProducts({ q = '', category = '', rx = 'all' } = {}) {
+  await ensureFirestoreSeeded();
+
   const [medsSnap, batchesSnap] = await Promise.all([
     getDocs(collection(firestoreDb, 'medicines')),
     getDocs(collection(firestoreDb, 'batches')),
   ]);
 
-  const medicines = medsSnap.docs.map((d) => ({ ...d.data(), id: Number(d.data().id || d.id) }));
+  let medicines = medsSnap.docs.map((d) => ({ ...d.data(), id: Number(d.data().id || d.id) }));
+  if (medicines.length === 0) {
+    medicines = INITIAL_MEDICINES.map(({ batches: _b, ...m }) => m);
+  }
 
   const batchesByMed = new Map();
   batchesSnap.docs.forEach((d) => {
