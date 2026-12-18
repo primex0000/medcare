@@ -156,23 +156,39 @@ export async function resolveEmailForUsername(usernameOrEmail) {
 export async function fsFetchProducts({ q = '', category = '', rx = 'all' } = {}) {
   await ensureFirestoreSeeded();
 
-  const [medsSnap, batchesSnap] = await Promise.all([
-    getDocs(collection(firestoreDb, 'medicines')),
-    getDocs(collection(firestoreDb, 'batches')),
-  ]);
+  let medicines = [];
+  const batchesByMed = new Map();
 
-  let medicines = medsSnap.docs.map((d) => ({ ...d.data(), id: Number(d.data().id || d.id) }));
-  if (medicines.length === 0) {
-    medicines = INITIAL_MEDICINES.map(({ batches: _b, ...m }) => m);
+  try {
+    const [medsSnap, batchesSnap] = await Promise.all([
+      getDocs(collection(firestoreDb, 'medicines')),
+      getDocs(collection(firestoreDb, 'batches')),
+    ]);
+
+    medicines = medsSnap.docs.map((d) => ({ ...d.data(), id: Number(d.data().id || d.id) }));
+    batchesSnap.docs.forEach((d) => {
+      const b = d.data();
+      const medId = Number(b.medicine_id);
+      if (!batchesByMed.has(medId)) batchesByMed.set(medId, []);
+      batchesByMed.get(medId).push(b);
+    });
+  } catch {
+    // Fallback to built-in catalog when Firestore rules are not yet published
   }
 
-  const batchesByMed = new Map();
-  batchesSnap.docs.forEach((d) => {
-    const b = d.data();
-    const medId = Number(b.medicine_id);
-    if (!batchesByMed.has(medId)) batchesByMed.set(medId, []);
-    batchesByMed.get(medId).push(b);
-  });
+  if (medicines.length === 0) {
+    medicines = INITIAL_MEDICINES.map(({ batches: _b, ...m }) => m);
+    INITIAL_MEDICINES.forEach((item) => {
+      batchesByMed.set(
+        Number(item.id),
+        (item.batches || []).map((b) => ({
+          id: `${item.id}_${b.batch_number}`,
+          medicine_id: item.id,
+          ...b,
+        }))
+      );
+    });
+  }
 
   const saltLowest = new Map();
   for (const m of medicines) {
@@ -229,12 +245,22 @@ export async function fsFetchProductDetail(medicineId) {
   const medicine = products.find((p) => p.id === numId);
   if (!medicine) throw new Error('Medicine not found.');
 
-  const batchesSnap = await getDocs(
-    query(collection(firestoreDb, 'batches'), where('medicine_id', '==', numId))
-  );
-  const batches = batchesSnap.docs
-    .map((d) => ({ id: d.id, ...d.data() }))
-    .sort((a, b) => String(a.expiry_date).localeCompare(String(b.expiry_date)));
+  let batches = [];
+  try {
+    const batchesSnap = await getDocs(
+      query(collection(firestoreDb, 'batches'), where('medicine_id', '==', numId))
+    );
+    batches = batchesSnap.docs
+      .map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => String(a.expiry_date).localeCompare(String(b.expiry_date)));
+  } catch {
+    const seedItem = INITIAL_MEDICINES.find((m) => Number(m.id) === numId);
+    batches = (seedItem?.batches || []).map((b) => ({
+      id: `${numId}_${b.batch_number}`,
+      medicine_id: numId,
+      ...b,
+    }));
+  }
 
   const saltKey = String(medicine.generic_salt || '').trim().toLowerCase();
   const currentPrice = Number(medicine.selling_price);
