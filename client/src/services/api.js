@@ -270,23 +270,6 @@ export function verifyOtp(phone, otp) {
 
 export async function loginWithPassword({ email, password, loginType = 'patient' }) {
   const cleanIdentifier = String(email || '').trim();
-  const isLocalDemo =
-    cleanIdentifier.toLowerCase() === 'patient@medcare.demo' ||
-    cleanIdentifier.toLowerCase() === 'pharmacist@medcare.demo';
-
-  if (isLocalDemo) {
-    try {
-      const data = await request('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email: cleanIdentifier, password, loginType }),
-      });
-      setAuthMode('express');
-      return { ...data, authMode: 'express' };
-    } catch {
-      // Fall through to Firebase Auth if local Express server is not running (e.g. Vercel)
-    }
-  }
-
   const resolvedEmail = await resolveEmailForUsername(cleanIdentifier);
   const cred = await signInWithEmailAndPassword(firebaseAuth, resolvedEmail, password);
   setAuthMode('firebase');
