@@ -23,11 +23,15 @@ service cloud.firestore {
       allow write: if isSignedIn();
     }
 
-    // User profiles & username lookup
+    // User profiles, username lookup & saved addresses subcollection
     match /users/{userId} {
       allow read: if true;
       allow create, update: if isSignedIn() && (request.auth.uid == userId || isStaff());
       allow delete: if isStaff();
+
+      match /addresses/{addressId} {
+        allow read, write: if isSignedIn() && (request.auth.uid == userId || isStaff());
+      }
     }
 
     // Prescriptions: owner or pharmacist/admin
